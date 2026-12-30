@@ -10,10 +10,11 @@ Prompts for finding assumptions, not a checklist to report on. Skip whatever doe
 | **Units** | Cents or dollars, ms or seconds, bytes or characters, 0–1 or 0–100 | Both sides of the call. Compare them |
 | **Time** | Server timezone, UTC, days of 24 hours, clocks that agree | Column types, how the value was written, container TZ |
 | **Once** | Runs once, isn't retried, isn't double-clicked | Retry wrappers, webhook and queue delivery, cron overlap, HTTP client defaults |
-| **Alone** | Nobody changes the data between read and write | Transactions, locks, worker count |
+| **Alone** | Nobody changes the data between read and write. Check-then-insert is safe | Unique constraints, transactions, locks, replica count |
 | **Completeness** | The response has all the results, the write reached every row | Pagination, default limits, batch sizes, partial failure |
 | **Size** | It fits in memory, in the column, in the timeout | Column widths, real row counts, payload limits |
-| **Failure** | Errors raise, non-200 throws, failure leaves nothing half done | HTTP client behavior, swallowed exceptions, steps after an external side effect |
+| **Failure** | Errors raise, non-200 throws, failure leaves nothing half done | What the callee returns on failure, whether the caller reads it, swallowed exceptions |
+| **Sequence** | Every step after an external effect succeeds | The gap between "sent" and "recorded as sent" |
 | **Trust** | Input was validated, the caller owns this record | Middleware order, every route to the function, jobs and scripts that skip middleware |
 | **Closed set** | These enum values are the only ones | Writers of that column, API versioning, `else` branches |
 | **Text** | ASCII, one code point per character, case folding is simple, names have two parts | Sample data, collation, locales such as Thai or Turkish |
