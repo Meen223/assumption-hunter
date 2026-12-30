@@ -1,0 +1,14 @@
+{
+  "name": "assumption-hunter",
+  "owner": { "name": "Assumption Hunter contributors" },
+  "metadata": {
+    "description": "Find out what your code is quietly believing."
+  },
+  "plugins": [
+    {
+      "name": "assumption-hunter",
+      "source": "./",
+      "description": "Finds the unstated assumptions your code depends on and checks each one against evidence in the repo."
+    }
+  ]
+}
