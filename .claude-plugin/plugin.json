@@ -1,7 +1,7 @@
 {
   "name": "assumption-hunter",
-  "version": "0.1.0",
-  "description": "Finds the unstated assumptions your code depends on and checks each one against evidence in the repo.",
+  "version": "0.2.0",
+  "description": "Finds the unstated assumptions your code depends on and checks each one against evidence in the repo, then remembers what your team confirmed.",
   "author": { "name": "Assumption Hunter contributors" },
   "license": "MIT",
   "keywords": ["assumptions", "pre-merge", "ai-generated-code", "debugging"]
