@@ -10,6 +10,6 @@ Issues and pull requests are welcome in English or Thai.
 
 If the current [catalog](skills/assumption-hunter/references/catalog.md) wouldn't have led someone to it, send a pull request that adds it. Keep entries short and useful in any language or framework.
 
-**Changing `SKILL.md`?** Run the skill on `examples/refund-demo` before and after, and put both reports in the pull request. Shorter instructions that find the same things are an improvement.
+**Changing `SKILL.md`?** Run the skill on both demos in `examples/` before and after, and put both reports in the pull request. Shorter instructions that find the same things are an improvement.
 
 Remove private code, names, and data from anything you post.
