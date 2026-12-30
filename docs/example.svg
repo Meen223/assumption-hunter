@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 514" role="img" aria-labelledby="t d">
+<title id="t">Example Assumption Hunter report</title>
+<desc id="d">A refund function that looks fine, followed by a report: two broken assumptions, one unproven, one that holds, and a chain that refunds a customer three times.</desc>
+<rect width="840" height="514" rx="12" fill="#0d1117"/>
+<rect x=".5" y=".5" width="839" height="513" rx="12" fill="none" stroke="#30363d"/>
+<circle cx="28" cy="26" r="6" fill="#30363d"/><circle cx="48" cy="26" r="6" fill="#30363d"/><circle cx="68" cy="26" r="6" fill="#30363d"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="15">
+<text x="36" y="74" xml:space="preserve"><tspan fill="#8b949e">The code looks fine</tspan></text>
+<text x="36" y="104" xml:space="preserve"><tspan fill="#e6edf3">latest = orders_for(conn, customer_id)[-1]</tspan></text>
+<text x="36" y="128" xml:space="preserve"><tspan fill="#e6edf3">gateway.refund(latest[&quot;id&quot;], latest[&quot;total_satang&quot;])</tspan></text>
+<text x="36" y="152" xml:space="preserve"><tspan fill="#8b949e">...</tspan></text>
+<text x="36" y="176" xml:space="preserve"><tspan fill="#e6edf3">return {&quot;receipt_to&quot;: customer[&quot;email&quot;].lower()}</tspan></text>
+<line x1="36" x2="804" y1="206" y2="206" stroke="#30363d"/>
+<text x="36" y="240" xml:space="preserve"><tspan fill="#56d364">&gt; </tspan><tspan fill="#e6edf3">what is this branch assuming?</tspan></text>
+<text x="36" y="276" xml:space="preserve"><tspan fill="#e6edf3">Chain: </tspan><tspan fill="#ff7b72">no email + retry on error = 3 refunds for one click</tspan></text>
+<text x="36" y="310" xml:space="preserve"><tspan fill="#ff7b72">✗ BROKEN    </tspan><tspan fill="#e6edf3">the gateway takes satang</tspan></text>
+<text x="36" y="334" xml:space="preserve"><tspan fill="#8b949e">            it formats baht: 500 THB is refunded as 50,000   </tspan><tspan fill="#79c0ff">gateway.py:8</tspan></text>
+<text x="36" y="358" xml:space="preserve"><tspan fill="#ff7b72">✗ BROKEN    </tspan><tspan fill="#e6edf3">the last row is the newest order</tspan></text>
+<text x="36" y="382" xml:space="preserve"><tspan fill="#8b949e">            no ORDER BY, and imports add old orders last     </tspan><tspan fill="#79c0ff">store.py:9</tspan></text>
+<text x="36" y="406" xml:space="preserve"><tspan fill="#e3b341">? UNPROVEN  </tspan><tspan fill="#e6edf3">old orders can still be refunded</tspan></text>
+<text x="36" y="430" xml:space="preserve"><tspan fill="#8b949e">            not in the repo. Ask who owns the contract</tspan></text>
+<text x="36" y="454" xml:space="preserve"><tspan fill="#56d364">✓ HOLDS     </tspan><tspan fill="#e6edf3">the customer exists</tspan></text>
+<text x="36" y="478" xml:space="preserve"><tspan fill="#8b949e">            checked before every route                       </tspan><tspan fill="#79c0ff">app.py:23</tspan></text>
+</g>
+</svg>
