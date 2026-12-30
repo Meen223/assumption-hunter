@@ -1,0 +1,7 @@
+service: digest-worker
+replicas: 2
+env:
+  TZ: UTC
+cron:
+  - schedule: "0 1 * * *"   # 08:00 Bangkok
+    run: node jobs.js   # calls sendDailyDigest; ships with the worker image
